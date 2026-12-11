@@ -49,5 +49,19 @@ def show_result(average):
         print("Result: the student PASSES.")
     else:
         print("Result: the student FAILS.")
-       
+
+    
+def main():
+    print("STUDENT GRADE CALCULATOR")
+    
+    n = ask_number(1, 20)
+    
+    average = compute_average(n)
+    
+    print("\n--- FINAL RESULT ---")
+    show_result(average)
+
+
+main()
+
        
