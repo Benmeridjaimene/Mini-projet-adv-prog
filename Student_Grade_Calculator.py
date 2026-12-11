@@ -5,7 +5,17 @@ def ask_number(low, high, label="a number"):
         text = input("Invalid. Try again: ").strip()
     return int(text)
 
-
+def ask_mark(low, high, label="the mark"):
+    """Ask until the user enters a number (decimals allowed) between low and high."""
+    text = input(f"Enter {label} between {low} and {high}: ").strip().replace(",", ".")
+    while True:
+        try:
+            value = float(text)
+            if low <= value <= high:
+                return value
+        except ValueError:
+            pass
+        text = input("Invalid. Try again: ").strip().replace(",", ".")
 
 def compute_average(n):
     """Ask for n marks (out of 20) and return their average."""
@@ -24,7 +34,7 @@ def compute_weighted_average(n):
     total_coeff = 0
     for i in range(1, n + 1):
         print("\nSubject", i)
-        mark = ask_number(0, 20, "the mark")
+        mark = ask_mark(0, 20, "the mark")
         coeff = ask_number(1, 10, "the coefficient")
         total = total + mark * coeff
         total_coeff = total_coeff + coeff
