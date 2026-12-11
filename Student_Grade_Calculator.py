@@ -1,6 +1,6 @@
-def ask_number(low, high):
+def ask_number(low, high, label="a number"):
     """Ask until the user enters a whole number between low and high."""
-    text = input(f"Enter a number between {low} and {high}: ").strip()
+    text = input(f"Enter {label} between {low} and {high}: ").strip()
     while not text.isdigit() or int(text) < low or int(text) > high:
         text = input("Invalid. Try again: ").strip()
     return int(text)
@@ -17,7 +17,18 @@ def compute_average(n):
 
 
 
-
+def compute_weighted_average(n):
+    """Ask for n marks (out of 20) with their coefficients
+    and return the weighted average."""
+    total = 0
+    total_coeff = 0
+    for i in range(1, n + 1):
+        print("\nSubject", i)
+        mark = ask_number(0, 20, "the mark")
+        coeff = ask_number(1, 10, "the coefficient")
+        total = total + mark * coeff
+        total_coeff = total_coeff + coeff
+    return total / total_coeff
 
 PASS_MARK = 10  # minimum average (out of 20) to pass
 
@@ -54,9 +65,9 @@ def show_result(average):
 def main():
     print("STUDENT GRADE CALCULATOR")
     
-    n = ask_number(1, 20)
+    n = ask_number(1, 20,"the number of subjects")
     
-    average = compute_average(n)
+    average = compute_weighted_average(n)
     
     print("\n--- FINAL RESULT ---")
     show_result(average)
